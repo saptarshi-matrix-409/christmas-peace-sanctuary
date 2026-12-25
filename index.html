@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanctuary // Christmas Light &amp; Peace Lantern</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #0e1624;
+      --card-2: #142033;
+      --line: #23344f;
+      --ink: #f4f7fb;
+      --muted: #9eb0c9;
+      --gold: #f6c453;
+      --pine: #4ade80;
+      --rose: #fda4af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 16px;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(246, 196, 83, 0.14), transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(74, 222, 128, 0.08), transparent 42%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 1.3rem; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.12);
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .lantern-box {
+      background: #080d16;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+    }
+    canvas#lantern { width: 100%; max-width: 420px; height: 290px; display: block; }
+    h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .quote {
+      font-size: 1.05rem;
+      color: #fff;
+      background: var(--card-2);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .source { font-size: 0.8rem; color: var(--gold); margin-top: 6px; font-weight: 600; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active {
+      border-color: var(--gold);
+      background: rgba(246, 196, 83, 0.16);
+      color: #fff;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0e14;
+      border: none;
+      font-weight: 800;
+    }
+    .steps { display: grid; gap: 8px; }
+    .step {
+      background: #090f19;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+    }
+    .step strong { color: var(--pine); }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      background: #090f19;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font: inherit;
+      margin-bottom: 10px;
+    }
+    .log { display: grid; gap: 8px; margin-top: 12px; }
+    .entry {
+      background: #090f19;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--pine);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .entry small { display: block; color: var(--muted); margin-bottom: 3px; }
+    .footer-note { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <div>
+          <h1>Sanctuary — Christmas Light &amp; Peace Lantern</h1>
+          <p class="sub">A quiet GitHub Pages space for grace, repair, humility, and steady hope.</p>
+        </div>
+        <span class="pill" id="warmthBadge">Light Level: 75%</span>
+      </header>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Living Lantern</h2>
+        <div class="lantern-box"><canvas id="lantern" width="420" height="290"></canvas></div>
+        <div class="btns" style="margin-top:10px">
+          <button type="button" class="active" data-mode="peace">Peace</button>
+          <button type="button" data-mode="mercy">Forgiveness</button>
+          <button type="button" data-mode="courage">Renewal</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Teaching of the Moment</h2>
+        <div class="quote">
+          <div id="quoteText"></div>
+          <div class="source" id="quoteSource"></div>
+        </div>
+        <div class="steps">
+          <div class="step"><strong>1. Release one grudge:</strong> Name what hardened your heart without defending pride.</div>
+          <div class="step"><strong>2. Repair one debt:</strong> Send an honest apology or do one quiet act of service today.</div>
+          <div class="step"><strong>3. Guard the boundary:</strong> Compassion means wishing good—not inviting harm back in.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Leave a Quiet Offering (Saved Locally)</h2>
+      <textarea id="offeringInput" maxlength="240" placeholder="Write one prayer, promise of repair, or wish for someone hurting tonight..."></textarea>
+      <div class="btns">
+        <button type="button" class="primary" id="saveBtn">Light a Candle for This</button>
+        <button type="button" id="clearBtn">Clear Local Log</button>
+      </div>
+      <div class="log" id="logList"></div>
+      <p class="footer-note">Stored only in your browser's local storage—no accounts, no trackers.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sanctuary_christmas_v1";
+      const MODES = {
+        peace: {
+          label: "Peace",
+          warmth: 75,
+          color: "#f6c453",
+          glow: "rgba(246, 196, 83, 0.28)",
+          quote: "Peace is not the absence of storms; it is the steady presence that refuses to turn cruelty into your own voice.",
+          source: "Christmas Reflection · Presence & Grace"
+        },
+        mercy: {
+          label: "Forgiveness",
+          warmth: 88,
+          color: "#fda4af",
+          glow: "rgba(253, 164, 175, 0.24)",
+          quote: "No past failure permanently seals a human being off from return; the first honest step changes the direction of a life.",
+          source: "Theme of Redemption · Humility & Repair"
+        },
+        courage: {
+          label: "Renewal",
+          warmth: 96,
+          color: "#4ade80",
+          glow: "rgba(74, 222, 128, 0.22)",
+          quote: "Seek first what is just, feed the hungry in spirit, and let quiet faithfulness outlast loud resentment.",
+          source: "Service & Hope · Everyday Liberation"
+        }
+      };
+
+      let modeKey = "peace";
+      let tick = 0;
+      let entries = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(parsed)) entries = parsed;
+      } catch (_) {}
+
+      const canvas = document.getElementById("lantern");
+      const badge = document.getElementById("warmthBadge");
+      const quoteText = document.getElementById("quoteText");
+      const quoteSource = document.getElementById("quoteSource");
+      const logList = document.getElementById("logList");
+      const input = document.getElementById("offeringInput");
+
+      function setMode(next) {
+        if (!MODES[next]) return;
+        modeKey = next;
+        const m = MODES[next];
+        badge.textContent = "Light Level: " + m.warmth + "%";
+        quoteText.textContent = m.quote;
+        quoteSource.textContent = m.source;
+        document.querySelectorAll("[data-mode]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-mode") === next);
+        });
+      }
+
+      function renderLog() {
+        logList.innerHTML = "";
+        if (!entries.length) {
+          const empty = document.createElement("div");
+          empty.className = "entry";
+          empty.innerHTML = "<small>No offerings yet</small>Add a line above to light your first candle.";
+          logList.appendChild(empty);
+          return;
+        }
+        entries.slice(0, 12).forEach(item => {
+          const div = document.createElement("div");
+          div.className = "entry";
+          const sm = document.createElement("small");
+          sm.textContent = item.mode + " · " + item.date;
+          const body = document.createElement("div");
+          body.textContent = item.text;
+          div.append(sm, body);
+          logList.appendChild(div);
+        });
+      }
+
+      document.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", () => {
+        const text = input.value.trim();
+        if (!text) return;
+        entries.unshift({
+          mode: MODES[modeKey].label,
+          text,
+          date: new Date().toLocaleDateString()
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+        input.value = "";
+        renderLog();
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        entries = [];
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        renderLog();
+      });
+
+      function draw() {
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2 + 8;
+        const m = MODES[modeKey];
+        tick += 0.03;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft drifting stars
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 97 + tick * 6) % (w - 20)) + 10;
+          const sy = ((i * 53) % (h - 30)) + 12;
+          const alpha = 0.25 + 0.35 * Math.sin(tick + i);
+          ctx.fillStyle = "rgba(244, 247, 251, " + alpha.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3 === 0) ? 2 : 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Outer halo
+        const pulse = 1 + 0.06 * Math.sin(tick * 1.4);
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 118 * pulse);
+        grad.addColorStop(0, m.glow);
+        grad.addColorStop(1, "rgba(7, 11, 18, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 118 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lantern frame
+        ctx.strokeStyle = "rgba(244, 247, 251, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, 18);
+        ctx.lineTo(cx, cy - 58);
+        ctx.stroke();
+
+        ctx.fillStyle = "#152033";
+        ctx.strokeStyle = m.color;
+        ctx.beginPath();
+        ctx.roundRect(cx - 46, cy - 54, 92, 112, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Flame
+        const fh = 24 + 4 * Math.sin(tick * 2.3);
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - fh);
+        ctx.quadraticCurveTo(cx + 18, cy + 4, cx, cy + 20);
+        ctx.quadraticCurveTo(cx - 18, cy + 4, cx, cy - fh);
+        ctx.fill();
+
+        requestAnimationFrame(draw);
+      }
+
+      setMode("peace");
+      renderLog();
+      draw();
+    })();
+  </script>
+</body>
+</html>
